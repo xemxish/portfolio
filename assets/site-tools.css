@@ -1,0 +1,22 @@
+header nav .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+header nav .header-tools .theme-trigger{margin:0}
+header nav .music-trigger{font:600 17px/1 system-ui;display:grid;place-items:center;min-width:40px;min-height:40px;padding:8px 10px;margin:0;position:relative}
+.music-trigger[data-playing=true]{color:var(--accent)}
+.music-trigger[data-playing=true]::after{content:'';position:absolute;right:5px;top:5px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+header nav .navlinks{min-width:0;overflow-x:auto;scrollbar-width:none}
+.music-pop{position:fixed;inset:auto;top:var(--music-top,72px);right:max(12px,calc((100vw - 1068px)/2));width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow:auto;margin:0;padding:18px;z-index:30;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--panel-shadow)}
+.music-pop[hidden]{display:none}
+.music-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.music-head strong{font-size:14px}
+.music-pop button{min-height:38px;min-width:38px}
+.music-pop .music-title{font:var(--display-weight) 25px/1.2 var(--head);margin:12px 0 4px}
+.music-credit{font-size:12px;color:var(--muted);margin:0 0 14px}
+.music-pop select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--button);padding:10px;font:inherit;font-size:13px}
+.music-pop input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0}
+.music-times,.music-volume{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.music-buttons{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.music-buttons button{flex:1}
+.music-buttons #music-play{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.music-status{font-size:12px;color:var(--muted);margin:5px 0 0}
+@media(max-width:650px){header nav .header-tools{grid-column:2;grid-row:1;gap:6px}header nav .music-trigger{min-width:38px;padding:7px}header nav .header-tools .theme-trigger{font-size:12px}}
+.music-pop .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
