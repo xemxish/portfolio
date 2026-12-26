@@ -1,0 +1,13 @@
+xemx.in / Lab expansion
+
+INSTALL
+1. Open this ZIP and extract its CONTENTS into your existing portfolio/lab/ directory.
+2. Replace lab/index.html when prompted. Keep the existing lab.js, lab.css, themes.css and five original experiment folders.
+3. Upload the changed lab/index.html, code-lab.js, code-lab.css and ten new folders to your website repository. No APK, OST, homepage, projects or terminal changes are required.
+
+The new index retains the five original experiment cards and adds ten more.
+Each experiment has an independent browser demo and a real downloadable Python or Java source file. GitHub Pages runs the JavaScript browser previews, not Python or Java directly. Run the standalone programs locally using the instructions on each page.
+All pages reuse the existing theme selector and Sift OST music controls. No new tracks or dependencies. Uploaded image inputs and ROMs remain on the device.
+
+TESTING
+Algorithm checks: 177 JS, 34 Python, three Java self-tests; 54 mock-DOM control checks. A real browser visual check was unavailable in the build environment.
