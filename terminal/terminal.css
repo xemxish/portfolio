@@ -19,3 +19,31 @@
 .shell-keys{justify-content:flex-end;margin:0;padding:0 14px 12px}
 .terminal-foot{font-size:13px;color:var(--muted)}
 @media(max-width:480px){#shell-screen{padding:12px;font-size:13px}.shell-prompt{flex-basis:100%}#shell-form{gap:4px}.shell-keys{justify-content:flex-start}}
+/* Full-screen terminal applications within the existing themed pane. */
+.shell [hidden]{display:none!important}
+.utility{min-height:340px;min-width:0;display:flex;flex-direction:column;color:var(--ink);font:inherit}
+.tui-bar,.tui-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tui-bar strong{flex:1;overflow-wrap:anywhere;color:var(--accent)}
+.tui-foot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-start}
+.tui-bar button,.tui-foot button,.tui-body button{font:inherit;font-size:12px;padding:7px 10px;min-height:36px}
+.tui-body{min-height:300px;min-width:0;flex:1;padding:12px;overflow:auto}
+.tui-status{padding:5px 12px;font-size:12px;color:var(--muted);min-height:26px;overflow-wrap:anywhere}
+.tui-editor{width:100%;height:clamp(250px,45vh,520px);resize:vertical;background:var(--bg2);color:var(--ink);font:inherit;line-height:1.6;border:1px solid var(--line);border-radius:4px;padding:12px;box-sizing:border-box;tab-size:4}
+.tui-editor:focus{outline:1px solid var(--accent)}
+.tui-fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tui-fields label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.tui-fields input{min-width:0;width:100%;color:var(--ink);background:var(--bg2);border:1px solid var(--line);font:inherit;padding:8px}
+.tui-files{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.2fr);border:1px solid var(--line);height:clamp(250px,40vh,460px)}
+.tui-files.compact{grid-template-columns:minmax(0,1fr)}
+.tui-column{min-width:0;overflow:auto;padding:6px;border-right:1px solid var(--line)}
+.tui-column:last-child{border:0}
+.tui-file{display:block;text-align:left;width:100%;border:0!important;color:var(--ink);background:transparent!important;overflow-wrap:anywhere;min-height:42px}
+.tui-file.selected{background:var(--accent)!important;color:var(--onaccent)!important}
+.tui-preview{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px;font:inherit;color:var(--muted)}
+.tui-canvas{width:100%;height:clamp(250px,42vh,440px);display:block;border:1px solid var(--line);background:#101611}
+.tui-canvas.snake{height:auto;aspect-ratio:1;max-width:325px;margin:auto;image-rendering:pixelated;touch-action:none}
+.tui-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tui-meter{margin:10px 0}.tui-meter label{display:flex;justify-content:space-between;gap:10px}.tui-meter progress{width:100%;accent-color:var(--accent)}
+.tui-mini{color:var(--muted);font-size:12px;margin:4px 0 10px}
+@media(max-width:600px){.tui-files:not(.compact){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tui-files:not(.compact) .tui-parent{display:none}.tui-body{padding:8px}.tui-bar,.tui-foot{padding:8px}.tui-foot button{flex:0 1 auto}}
+.shell-shortcuts[hidden]{display:none!important}
