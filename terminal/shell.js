@@ -5,7 +5,9 @@ const files={
  '/':{dir:true,url:'../'},
  '/projects':{dir:true,url:'../projects/'},
  '/projects/sift':{dir:true,url:'../sift/'},
- '/projects/sift/README.md':{text:'sift. v0.9.9.3 — offline photo and video review, Smart Sift, Flow, eight themes. Android 9+.'},
+ '/projects/sift/README.md':{text:'sift. v0.9.9.7 Stability — offline photo and video review, Smart Sift, Flow, eight themes. Android 9+.'},
+ '/projects/sift-legacy':{dir:true,url:'../sift-legacy/'},
+ '/projects/sift-legacy/README.md':{text:'sift. legacy v1.0 Revival — 127.4 KB, manual offline gallery review, Android 4.0–9, nine lightweight themes. Separate package.'},
  '/projects/purgatori.txt':{text:'Purgatori — a concept exploring responsible AI-content identification. Not released.'},
  '/projects/xemx.in.txt':{text:'xemx.in — an active portfolio and playground.'},
  '/lab':{dir:true,url:'../lab/'},
@@ -16,7 +18,7 @@ const files={
  '/lab/particles':{dir:true,url:'../lab/particles/'},
  '/home':{dir:true},
  '/home/guest':{dir:true},
- '/home/guest/README.txt':{text:'Welcome to xemx.in. Try ls /, cd /projects, open sift, or theme list.'},
+ '/home/guest/README.txt':{text:'Welcome to xemx.in. Try ls /, cd /projects, open sift, open sift-legacy, or theme list.'},
  '/home/guest/.secret':{text:'You found a hidden file. Curiosity is a useful habit.'},
  '/about.txt':{text:'xemx. — i just like doing stuff a lot'},
  '/terminal':{dir:true,url:'../terminal/'},
@@ -25,8 +27,8 @@ const files={
  '/etc/motd':{text:'Make things. Break expectations. Keep learning.'}
 };
 const themes={whimsy:[],glass:['classic','liquid'],mono:[],bloom:['day','night'],nocturne:[],analog:['daylight','darkroom'],heartbreak:[],afterglow:[]};
-const docs={help:'help [command] — list commands or show help',man:'man <command> — command reference',ls:'ls [-a] [path] — list files',pwd:'pwd — current directory',cd:'cd [path] — change virtual directory',cat:'cat <file> — display a virtual file',echo:'echo <text> — print text',tree:'tree [path] — directory tree',open:'open <home|projects|sift|lab|terminal|path> — open a local page',theme:'theme [list|name [variant]] — change appearance',history:'history — show command history',clear:'clear — clear terminal output',whoami:'whoami — virtual user',uname:'uname [-a] — virtual system',neofetch:'neofetch — virtual system info',date:'date — local date and time',fortune:'fortune — a small surprise',sudo:'sudo — virtual shell has no elevated access',exit:'exit — return to homepage',pacman:'pacman — virtual package manager',arch:'arch — a familiar greeting'};
-const aliases={home:'/',projects:'/projects',sift:'/projects/sift',lab:'/lab',terminal:'/terminal',gravity:'/lab/gravity',pixel:'/lab/pixel',life:'/lab/life',fractal:'/lab/fractal',particles:'/lab/particles'};
+const docs={help:'help [command] — list commands or show help',man:'man <command> — command reference',ls:'ls [-a] [path] — list files',pwd:'pwd — current directory',cd:'cd [path] — change virtual directory',cat:'cat <file> — display a virtual file',echo:'echo <text> — print text',tree:'tree [path] — directory tree',open:'open <home|projects|sift|sift-legacy|lab|terminal|path> — open a local page',theme:'theme [list|name [variant]] — change appearance',history:'history — show command history',clear:'clear — clear terminal output',whoami:'whoami — virtual user',uname:'uname [-a] — virtual system',neofetch:'neofetch — virtual system info',date:'date — local date and time',fortune:'fortune — a small surprise',sudo:'sudo — virtual shell has no elevated access',exit:'exit — return to homepage',pacman:'pacman — virtual package manager',arch:'arch — a familiar greeting'};
+const aliases={home:'/',projects:'/projects',sift:'/projects/sift','sift-legacy':'/projects/sift-legacy',legacy:'/projects/sift-legacy',lab:'/lab',terminal:'/terminal',gravity:'/lab/gravity',pixel:'/lab/pixel',life:'/lab/life',fractal:'/lab/fractal',particles:'/lab/particles'};
 const home='/home/guest';
 function createShell(opts={}){
  let cwd=home,prev=home,history=[];
