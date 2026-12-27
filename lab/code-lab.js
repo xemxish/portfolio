@@ -1,4 +1,4 @@
-/* Original educational experiments for xemx.in. No network or dependencies. */
+ 
 (function(root){
 'use strict';
 const N4=[[1,0],[-1,0],[0,1],[0,-1]], clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -9,7 +9,7 @@ function huffman(text){
  while(q.length>1){q.sort((a,b)=>a.f-b.f||a.s-b.s);const l=q.shift(),r=q.shift();q.push({l,r,f:l.f+r.f,s:serial++})}
  const tree=q[0]||null,codes=new Map();function visit(n,c){if(!n)return;if(n.b!==undefined)codes.set(n.b,c||'0');else{visit(n.l,c+'0');visit(n.r,c+'1')}}visit(tree,'');
  let count=0;for(const [b,f] of freq)count+=f*codes.get(b).length;
- // Concrete compact encoding: 4-byte original length + 2-byte symbol count + (byte, 4-byte frequency) x n + packed data.
+ 
  return {tree,codes,freq,bytes:bytes.length,bits:count,packed:6+freq.size*5+Math.ceil(count/8),encoded:Array.from(bytes,b=>codes.get(b)).join('')};
 }
 function search(w,h,weights,start,end,mode){
@@ -63,7 +63,7 @@ function quantize(pixels,k){
  let palette=boxes.map(b=>[0,1,2].map(c=>Math.round(b.reduce((a,p)=>a+p[c],0)/b.length)));
  const data=new Uint8ClampedArray(pixels.length);let err=0;for(let i=0;i<pixels.length;i+=4){let best=palette[0],d=Infinity;for(const c of palette){let e=(c[0]-pixels[i])**2+(c[1]-pixels[i+1])**2+(c[2]-pixels[i+2])**2;if(e<d){d=e;best=c}}data[i]=best[0];data[i+1]=best[1];data[i+2]=best[2];data[i+3]=pixels[i+3];err+=d}return {data,palette,mse:err/(pixels.length/4*3)};
 }
-// Triangle rasterization with depth interpolation; camera remains in front of fixed meshes.
+
 const CUBE=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
 const CUBE_F=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[3,7,6],[3,6,2],[0,4,7],[0,7,3],[1,2,6],[1,6,5]];
 const PYR=[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1],[0,1.35,0]],PYR_F=[[0,1,2],[0,2,3],[0,4,1],[1,4,2],[2,4,3],[3,4,0]];
@@ -101,7 +101,7 @@ class Chip8{
  case 15:switch(kk){case 7:V[x]=this.dt;break;case 10:this.wait=x;break;case 21:this.dt=a;break;case 24:this.st=a;break;case 30:this.i+=a;break;case 41:this.i=0x50+(a&15)*5;break;case 51:if(this.i+2>=4096)throw Error('BCD outside memory');this.mem.set([a/100|0,a/10%10|0,a%10],this.i);break;case 85:case 101:if(this.i+x>=4096)throw Error('Register transfer outside memory');if(kk===85)this.mem.set(V.slice(0,x+1),this.i);else V.set(this.mem.slice(this.i,this.i+x+1));break;default:ok=false}break;
  }if(!ok)throw Error('Unsupported opcode 0x'+op.toString(16).padStart(4,'0'));return true}catch(e){this.error=e.message;return false}}
 }
-// Original keypad-controlled glyph: waits for hexadecimal key, clears screen, displays that digit.
+
 const CHIP_DEMO=Uint8Array.from([0x00,0xE0,0x60,0x1C,0x61,0x0D,0xF2,0x0A,0x00,0xE0,0xF2,0x29,0xD0,0x15,0x12,0x06]);
 const algorithms={huffman,search,resample,dft,sudokuSolve,sudokuPuzzle,evolve,maze,phash,quantize,raster,Chip8,CHIP_DEMO,rng};
 if(typeof module==='object'&&module.exports){module.exports=algorithms;return}

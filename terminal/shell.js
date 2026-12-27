@@ -1,4 +1,4 @@
-/* A deliberately virtual, browser-only shell. No real filesystem, network or code execution. */
+ 
 (function(root){
 'use strict';
 const baseFiles={

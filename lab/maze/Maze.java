@@ -3,7 +3,7 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
 
-/** Randomized DFS perfect maze with a BFS shortest-path solver. */
+ 
 public class Maze {
     final int size, width;
     final boolean[] open;

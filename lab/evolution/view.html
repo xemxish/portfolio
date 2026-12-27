@@ -1,0 +1,85 @@
+<!doctype html><html lang="en" data-theme="whimsy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evolution — xemx.</title><script>(()=>{try{const t=localStorage.getItem('xemx-theme');const ids=['whimsy','glass','mono','bloom','nocturne','analog','heartbreak','afterglow'];if(ids.includes(t)){document.documentElement.dataset.theme=t;document.documentElement.dataset.variant=localStorage.getItem('xemx-'+t+'-variant')||'';}else if(t==='light'){document.documentElement.dataset.theme='analog';}}catch(e){}})();</script><link rel="stylesheet" href="../themes.css"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="../code-lab.css"><link rel="stylesheet" href="../../assets/site-tools.css"><script id="xemx-view-entrance">if(window.top===window&&/^https?:$/.test(location.protocol)&&location.pathname.endsWith("/view.html")){location.replace(new URL("./"+location.search+location.hash,location.href).href)}</script></head><body><header><nav><a class="logo" href="../../">xemx.</a><div class="navlinks"><a href="../../">home</a><a href="../../projects/">projects</a><a href="../../lab/">lab</a><a href="../../terminal/" data-local="../../terminal/index.html">terminal</a></div><div class="header-tools"><button id="music-trigger" class="music-trigger" type="button" aria-label="Music player" aria-expanded="false" aria-controls="music-panel">♫</button><button id="theme" class="theme-trigger" type="button" aria-label="Appearance: Whimsy" aria-haspopup="dialog" aria-controls="appearance" aria-expanded="false"><span class="theme-dot" aria-hidden="true"></span><span id="theme-current">Whimsy</span><span class="chevron" aria-hidden="true">▼</span></button></div></nav></header><main class="tool code-tool" data-project="evolution"><a class="back" href="../">← all experiments</a><h1>Evolution</h1><p>Watch inherited traits adapt to an environment.</p><div class="code-bench" id="demo"><div class="demo-view" id="view"></div><aside class="demo-tools" id="controls"></aside></div><output id="demo-status" aria-live="polite"></output><section class="source-panel"><h2>How it works</h2><p>A simplified model: selection favors traits near an environmental optimum. Mutation adds variation and reproduction changes population statistics.</p><div class="source-actions"><a class="hero-link" href="evolution.py" download>Download Python source ↓</a><a href="README.txt" target="_blank" rel="noopener">Run locally</a></div><p class="implementation-note">Interactive preview: JavaScript · standalone algorithm: Python · no uploads or remote execution.</p></section><footer><a href="../../">← xemx.</a><a href="../">all experiments →</a></footer></main><dialog id="appearance" class="theme-dialog" aria-labelledby="appearance-title"><div class="dialog-inner"><div class="dialog-head"><h2 id="appearance-title">Appearance</h2><button type="button" id="close-appearance" class="close" aria-label="Close appearance">×</button></div><div class="theme-grid" id="theme-grid" role="group" aria-label="Choose a theme"></div><div class="variant-box" id="variant-box" hidden><strong id="variant-label"></strong><div class="variant-buttons" id="variant-buttons" role="group" aria-labelledby="variant-label"></div><p class="variant-note" id="variant-note" hidden></p></div></div></dialog><script>
+(() => {
+  const themes = [
+    {id:'whimsy', name:'Whimsy', desc:'Moss & pixel'},
+    {id:'glass', name:'Glass', desc:'Frosted glass'},
+    {id:'mono', name:'Mono', desc:'Pure monochrome'},
+    {id:'bloom', name:'Bloom', desc:'Soft lavender'},
+    {id:'nocturne', name:'Nocturne', desc:'Velvet burgundy'},
+    {id:'analog', name:'Analog', desc:'Vintage film'},
+    {id:'heartbreak', name:'Heartbreak', desc:'Pink × blue'},
+    {id:'afterglow', name:'Afterglow', desc:'Neon night'}
+  ];
+  const variants = {
+    glass:{label:'Glass style', options:[['classic','Classic'],['liquid','Liquid']], default:'classic'},
+    bloom:{label:'Bloom palette', options:[['day','Day'],['night','Night']], default:'day'},
+    analog:{label:'Analog palette', options:[['daylight','Daylight'],['darkroom','Darkroom']], default:'daylight'}
+  };
+  const root = document.documentElement, dialog = document.getElementById('appearance');
+  const trigger = document.getElementById('theme'), grid = document.getElementById('theme-grid');
+  const variantBox = document.getElementById('variant-box'), variantLabel = document.getElementById('variant-label');
+  const variantButtons = document.getElementById('variant-buttons'), variantNote = document.getElementById('variant-note');
+  const supportsLiquid = typeof CSS !== 'undefined' && (CSS.supports('backdrop-filter','blur(8px)') || CSS.supports('-webkit-backdrop-filter','blur(8px)'));
+  const read = key => {try{return localStorage.getItem(key)}catch(e){return null}};
+  const save = (key,val) => {try{localStorage.setItem(key,val)}catch(e){}};
+  const find = id => themes.find(t=>t.id===id);
+  let active = find(read('xemx-theme'))?.id || 'whimsy';
+  
+  if(read('xemx-theme')==='light') active='analog';
+  const choices = {};
+  for(const [id, data] of Object.entries(variants)){
+    const stored=read('xemx-'+id+'-variant');
+    choices[id]=data.options.some(([v])=>v===stored)?stored:data.default;
+  }
+  if(!supportsLiquid) choices.glass='classic';
+  for(const t of themes){
+    const button=document.createElement('button');
+    button.type='button';button.className='theme-tile';button.dataset.id=t.id;
+    button.setAttribute('aria-pressed','false');
+    const swatch=document.createElement('span');swatch.className='tile-art tile-'+t.id;swatch.setAttribute('aria-hidden','true');swatch.textContent='x.';
+    const copy=document.createElement('span');const name=document.createElement('span');name.className='tile-name';name.textContent=t.name;
+    const desc=document.createElement('span');desc.className='tile-desc';desc.textContent=t.desc;copy.append(name,desc);
+    const mark=document.createElement('span');mark.className='selected-mark';mark.textContent='✓';mark.setAttribute('aria-hidden','true');
+    button.append(swatch,copy,mark);button.addEventListener('click',()=>{active=t.id;apply(true);});grid.append(button);
+  }
+  function apply(persist){
+    root.dataset.theme=active;root.dataset.variant=choices[active]||'';
+    document.getElementById('theme-current').textContent=find(active).name;
+    trigger.setAttribute('aria-label','Appearance: '+find(active).name);
+    for(const button of grid.children)button.setAttribute('aria-pressed',String(button.dataset.id===active));
+    const variant=variants[active];variantBox.hidden=!variant;
+    variantButtons.replaceChildren();variantNote.hidden=true;
+    if(variant){
+      variantLabel.textContent=variant.label;
+      for(const [id,name] of variant.options){
+        const button=document.createElement('button');button.type='button';button.textContent=name;
+        button.setAttribute('aria-pressed',String(choices[active]===id));
+        button.disabled=active==='glass'&&id==='liquid'&&!supportsLiquid;
+        if(button.disabled)button.title='Your browser does not support backdrop blur';
+        button.addEventListener('click',()=>{
+          choices[active]=id;save('xemx-'+active+'-variant',id);
+          
+          apply(true);[...variantButtons.children].find(b=>b.textContent===name)?.focus();
+        });
+        variantButtons.append(button);
+      }
+      if(active==='glass'&&!supportsLiquid){variantNote.hidden=false;variantNote.textContent='Liquid requires browser support for backdrop blur.';}
+    }
+    if(persist)save('xemx-theme',active);
+  }
+  trigger.addEventListener('click',()=>{
+    if(typeof dialog.showModal==='function'){dialog.showModal();}
+    else{dialog.setAttribute('open','');}
+    trigger.setAttribute('aria-expanded','true');
+    grid.querySelector('[aria-pressed=true]')?.focus();
+  });
+  function close(){if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');restoreFocus();}}
+  function restoreFocus(){trigger.setAttribute('aria-expanded','false');trigger.focus();}
+  document.getElementById('close-appearance').addEventListener('click',close);
+  dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
+  dialog.addEventListener('close',restoreFocus);
+  dialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&typeof dialog.close!=='function')close();});
+  apply(false);
+})();
+
+</script><script src="../code-lab.js"></script><script src="../../assets/site-player.js"></script><script src="../../assets/site-tools.js?v=continuous1"></script></body></html>

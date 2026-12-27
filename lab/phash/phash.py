@@ -29,7 +29,7 @@ import statistics
 
 
 def phash(w,h,pixels):
-    # Nearest-neighbour sampling, preserving the aspect ratio on a white square.
+    
     n=32
     scale=min(n/w,n/h)
     rw,rh=w*scale,h*scale

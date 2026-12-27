@@ -1,4 +1,4 @@
-/* Small semantic status labels use constant, high-contrast colours in all eight themes. */
+
 .app-status,.status-tag.app-status{
  display:inline-flex;align-items:center;gap:5px;vertical-align:middle;
  font:700 11px/1.25 system-ui,sans-serif;letter-spacing:.01em;padding:4px 8px;
@@ -51,7 +51,7 @@
  
 }
 
-/* A native, accessible dropdown instead of a row of platform buttons. */
+
 .platform-picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 20px}
 .platform-picker label{font:600 13px/1.4 var(--body);color:var(--muted)}
 .platform-picker select{border:1px solid var(--line);border-radius:var(--button);min-height:46px;min-width:0;max-width:100%;padding:10px 34px 10px 13px;color:var(--ink);background:var(--panel);font:600 14px/1.4 var(--body);cursor:pointer}

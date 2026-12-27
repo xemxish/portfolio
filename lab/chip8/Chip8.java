@@ -4,7 +4,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/** Classic educational CHIP-8 interpreter, with an original hexadecimal keypad demo. */
+ 
 public class Chip8 {
     final int[] mem=new int[4096],v=new int[16],pixels=new int[2048],keys=new int[16];
     final Deque<Integer> stack=new ArrayDeque<>();

@@ -1,4 +1,4 @@
-/* Local terminal programs. No system access; all editors and managers use the virtual shell. */
+ 
 (function(root){
 'use strict';
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
@@ -7,6 +7,7 @@ const baseName=p=>p.split('/').pop()||'/';
 const dirname=p=>p.slice(0,p.lastIndexOf('/'))||'/';
 let context=null,analyser=null,source=null;
 function audioGraph(audio){
+  if(root.XemxAudio?.spectrum)return root.XemxAudio.spectrum();
   if(location.protocol==='file:')throw Error('Serve this site over HTTP or HTTPS to enable the audio spectrum.');
   const AC=root.AudioContext||root.webkitAudioContext;if(!AC)throw Error('Web Audio is unavailable in this browser.');
   if(!context){context=new AC();analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.78;source=context.createMediaElementSource(audio);source.connect(analyser);analyser.connect(context.destination)}
@@ -82,18 +83,18 @@ function createUtilities(shell,mount,onClose){
    if(!ctx)return;ctx.fillStyle='rgba(4,12,7,.13)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#79dc9a';ctx.font='14px monospace';drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*14,y*14);drops[i]=y*14>h&&Math.random()>.96?0:y+1})}
   const toggle=btn('Pause',()=>{paused=!paused;toggle.textContent=paused?'Resume':'Pause'});foot.append(toggle);id=requestAnimationFrame(draw);cleanup=()=>cancelAnimationFrame(id);keyHandler=e=>{if(e.key==='q')close()};status('Animated glyph rain · q to quit');
  }
- function cava(){const {canvas,ctx,foot}=canvasApp('cava');const audio=document.querySelector('audio');let id=0,fft=null,data=null;
+ function cava(){const {canvas,ctx,foot}=canvasApp('cava');const engine=root.XemxAudio;const audio=engine?.audio||document.querySelector('audio');let id=0,fft=null,data=null;
   if(!audio){status('The site soundtrack player is unavailable.');return}
   function enable(){try{fft=audioGraph(audio);data=new Uint8Array(fft.frequencyBinCount);status('Live frequency spectrum · Sift OST')}catch(e){status(e.message)}}
   function toggle(){enable();document.getElementById('music-play')?.click()}
   const play=btn(audio.paused?'Play OST':'Pause OST',toggle);foot.append(btn('◀ Previous',()=>document.getElementById('music-prev')?.click()),play,btn('Next ▶',()=>document.getElementById('music-next')?.click()));
   if(!audio.paused)enable();else status('Press Play OST to start the real spectrum.');
-  const onPlay=()=>{if(!fft)enable()};audio.addEventListener('play',onPlay);
+  const onPlay=()=>{if(!audio.paused&&!fft)enable()};let unsubscribe;if(engine)unsubscribe=engine.subscribe(onPlay);else audio.addEventListener('play',onPlay);
   function draw(){id=requestAnimationFrame(draw);const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    play.textContent=audio.paused?'Play OST':'Pause OST';const title=document.getElementById('music-title')?.textContent||'Sift OST';if(ctx){const css=getComputedStyle(document.documentElement);ctx.fillStyle=css.getPropertyValue('--bg2').trim()||'#151515';ctx.fillRect(0,0,w,h);const accent=css.getPropertyValue('--accent').trim()||'#abe0ac';ctx.fillStyle=accent;ctx.font='13px monospace';ctx.fillText(title,12,22);
     if(fft&&!audio.paused){fft.getByteFrequencyData(data)}else data?.fill(0);
     const count=Math.max(12,Math.min(64,Math.floor(w/10))),bw=w/count;for(let i=0;i<count;i++){const a=Math.floor(Math.pow(i/count,2)*Math.min(500,data?.length||0)),b=Math.max(a+1,Math.floor(Math.pow((i+1)/count,2)*Math.min(500,data?.length||0)));let sum=0;for(let j=a;j<b;j++)sum+=data?.[j]||0;const v=sum/(b-a)/255,hb=Math.max(2,v*(h-42));ctx.fillRect(i*bw+2,h-8-hb,Math.max(1,bw-4),hb)}}
-  }id=requestAnimationFrame(draw);cleanup=()=>{cancelAnimationFrame(id);audio.removeEventListener('play',onPlay)};keyHandler=e=>{if(e.key==='q')close()};
+  }id=requestAnimationFrame(draw);cleanup=()=>{cancelAnimationFrame(id);if(unsubscribe)unsubscribe();else audio.removeEventListener('play',onPlay)};keyHandler=e=>{if(e.key==='q')close()};
  }
  function btop(){const {body,foot}=layout('btop');const note=el('p','tui-mini','Simulated CPU and RAM · no device metrics are read.');body.append(note);const meters=[];
   for(const label of ['CPU (simulated)','RAM (simulated)','Virtual filesystem entries','Virtual packages']){const row=el('div','tui-meter'),l=el('label','',label),value=el('span'),meter=el('progress');meter.max=100;l.append(value);row.append(l,meter);body.append(row);meters.push([value,meter])}
