@@ -5,11 +5,6 @@ const samples=[...document.querySelectorAll('[data-sample]')];
 const updateSamples=()=>samples.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===document.documentElement.dataset.theme)));
 samples.forEach(b=>b.addEventListener('click',()=>{document.querySelector('#theme-grid [data-id="'+b.dataset.sample+'"]')?.click();updateSamples()}));
 if(samples.length){new MutationObserver(updateSamples).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});updateSamples()}
-const copy=$('copy-checksum'); if(copy)copy.onclick=async()=>{
- const value=$('checksum').textContent.trim(),status=$('copy-status');
- try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const input=document.createElement('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok)throw Error('copy unavailable')}status.textContent='Copied.'}
- catch{const range=document.createRange();range.selectNodeContents($('checksum'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Selected. Copy manually.'}
-};
 const root=document.querySelector('[data-demo]');if(!root)return;
 const frame=root.querySelector('.demo-phone'),image=$('demo-image'),stage=$('demo-stage'),feedback=$('demo-feedback');
 const names=['Mountain cabin','Tea by the window','Palm trees at sunset','Rain on fern leaves','Neon city street','Cat at the window'];
